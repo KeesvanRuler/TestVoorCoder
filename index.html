@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visserij Kankervis - Verse en Schone Vis</title>
+    <style>
+        :root {
+            --primary-color: #007bff; /* Blue for water/trust */
+            --secondary-color: #28a745; /* Green for freshness */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #003366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        header {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        nav {
+            background-color: #333;
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/1600x600?text=Vis+Kankervis+Background') no-repeat no-size-cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #1e7e34;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .section h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 250px;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                flex-direction: column;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Visserij Kankervis</h1>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#over">Over Ons</a>
+        <a href="#product">Producten</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <h2>Verse Vis uit de Noordzee</h2>
+        <p>Kankervis garandeert de allerbeste verse vis, rechtstreeks van de vloot naar uw tafel. Kwaliteit en duurzaamheid in elke beet.</p>
+        <a href="#product" class="btn">Bekijk Onze Producten</a>
+    </section>
+
+    <div class="container">
+        <section id="over" class="section">
+            <h3>Onze Visstandaard</h3>
+            <p>Wij combineren traditionele visvaart met moderne kwaliteitscontroles. Elke vis die bij Kankervis terechtkomt, voldoet aan de strengste Europese normen voor versheid en duurzaamheid.</p>
+        </section>
+
+        <section id="product" class="section">
+            <h3>Onze Producten</h3>
+            <div class="features">
+                <div class="feature-card">
+                    <h4>Zeevruchten</h4>
+                    <p>Een selectie van de meest verse schaalvis en garnalen.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Gereinigde Vis</h4>
+                    <p>Perfect voor het grillen of bakken, altijd schoon en klaar om te genieten.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Specialiteiten</h4>
+                    <p>Unieke visgerechten en ambachtelijke visproducten.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h3>Contact & Bestellen</h3>
+            <p>Wilt u meer weten over onze leveringsopties? Neem contact met ons op voor uw zakelijke of particuliere bestellingen.</p>
+            <p>E-mail: contact@kankervis.nl</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Visserij Kankervis. Alle rechten voorbehouden.</p>
+    </footer>
+
+</body>
+</html>
