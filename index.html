@@ -3,191 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visserij Kankervis - Verse en Schone Vis</title>
+    <title>AITJE Coder — On-premise AI-codeerassistent</title>
     <style>
         :root {
-            --primary-color: #007bff; /* Blue for water/trust */
-            --secondary-color: #28a745; /* Green for freshness */
-            --text-color: #333;
-            --light-bg: #f8f9fa;
-            --dark-bg: #003366;
+            --bg: #111111;
+            --accent: #facc15;
+            --text: #ffffff;
+            --muted: #d4d4d4;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            color: var(--text-color);
-            background-color: var(--light-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
         }
 
-        header {
-            background-color: var(--dark-bg);
-            color: white;
-            padding: 1rem 0;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
-        }
-
-        nav {
-            background-color: #333;
-            text-align: center;
-            padding: 0.5rem 0;
-        }
-
-        nav a {
-            color: white;
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
+        /* ===== HERO ===== */
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/1600x600?text=Vis+Kankervis+Background') no-repeat no-size-cover;
-            color: white;
-            text-align: center;
-            padding: 120px 20px;
-            min-height: 400px;
             display: flex;
             flex-direction: column;
+            align-items: center;
             justify-content: center;
+            text-align: center;
+            min-height: 80vh;
+            padding: 4rem 2rem;
         }
 
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
         }
 
-        .hero p {
-            font-size: 1.25rem;
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p.tagline {
+            font-size: 1.4rem;
+            color: var(--muted);
             max-width: 600px;
-            margin: 0 auto 30px;
+            margin-bottom: 2rem;
         }
 
-        .btn {
-            background-color: var(--secondary-color);
-            color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
+        .cta-btn {
             display: inline-block;
+            background-color: var(--accent);
+            color: #111111;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .btn:hover {
-            background-color: #1e7e34;
+        .cta-btn:hover {
+            background-color: #eab308;
+            transform: translateY(-2px);
         }
 
-        .container {
-            width: 80%;
-            margin: 40px auto;
-            padding: 20px;
+        /* ===== VOORDELEN ===== */
+        .voordelen {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        .section {
-            padding: 40px 0;
+        .voordelen h2 {
             text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
         }
 
-        .section h3 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--light-bg);
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-        }
-
-        .features {
+        .cards {
             display: flex;
-            justify-content: space-around;
+            gap: 1.5rem;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 20px;
         }
 
-        .feature-card {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            flex: 1;
-            min-width: 250px;
-        }
-
-        footer {
-            background-color: var(--dark-bg);
-            color: white;
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            flex: 1 1 280px;
+            max-width: 340px;
             text-align: center;
-            padding: 20px 0;
-            margin-top: 30px;
+            transition: transform 0.2s ease;
         }
 
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ===== HOE HET WERKT ===== */
+        .hoe-werkt-het {
+            padding: 5rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hoe-werkt-het h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stappen {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stap {
+            flex: 1 1 220px;
+            max-width: 280px;
+        }
+
+        .stap-nummer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: #111111;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .stap h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stap p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            .features {
-                flex-direction: column;
+            .hero h1 {
+                font-size: 2.4rem;
             }
-            .hero h2 {
-                font-size: 2rem;
+
+            .hero p.tagline {
+                font-size: 1.1rem;
+            }
+
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card {
+                max-width: 100%;
+            }
+
+            .stappen {
+                flex-direction: column;
+                align-items: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Visserij Kankervis</h1>
-    </header>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#over">Over Ons</a>
-        <a href="#product">Producten</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <section id="home" class="hero">
-        <h2>Verse Vis uit de Noordzee</h2>
-        <p>Kankervis garandeert de allerbeste verse vis, rechtstreeks van de vloot naar uw tafel. Kwaliteit en duurzaamheid in elke beet.</p>
-        <a href="#product" class="btn">Bekijk Onze Producten</a>
+    <!-- 1. HERO -->
+    <section class="hero">
+        <h1><span>AITJE</span> Coder</h1>
+        <p class="tagline">Jouw AI-codeerassistent, veilig op eigen hardware</p>
+        <a href="#contact" class="cta-btn">Plan een demo</a>
     </section>
 
-    <div class="container">
-        <section id="over" class="section">
-            <h3>Onze Visstandaard</h3>
-            <p>Wij combineren traditionele visvaart met moderne kwaliteitscontroles. Elke vis die bij Kankervis terechtkomt, voldoet aan de strengste Europese normen voor versheid en duurzaamheid.</p>
-        </section>
-
-        <section id="product" class="section">
-            <h3>Onze Producten</h3>
-            <div class="features">
-                <div class="feature-card">
-                    <h4>Zeevruchten</h4>
-                    <p>Een selectie van de meest verse schaalvis en garnalen.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Gereinigde Vis</h4>
-                    <p>Perfect voor het grillen of bakken, altijd schoon en klaar om te genieten.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Specialiteiten</h4>
-                    <p>Unieke visgerechten en ambachtelijke visproducten.</p>
-                </div>
+    <!-- 2. VOORDELEN -->
+    <section class="voordelen">
+        <h2>Waarom AITJE Coder?</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🔒</div>
+                <h3>100% on-premise</h3>
+                <p>De AI draait volledig op jouw eigen servers. Geen data vertrekt naar externe cloud-diensten.</p>
             </div>
-        </section>
+            <div class="card">
+                <div class="icon">💰</div>
+                <h3>Geen cloud-abonnement</h3>
+                <p>Geen maandelijkse kosten, geen verborgen licenties. Eenmalige investering, blijvend voordeel.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🇳🇱</div>
+                <h3>Nederlandse support</h3>
+                <p>Dichtbij, bereikbaar en begrijpend. Ons team staat klaar voor al je vragen.</p>
+            </div>
+        </div>
+    </section>
 
-        <section id="contact" class="section">
-            <h3>Contact & Bestellen</h3>
-            <p>Wilt u meer weten over onze leveringsopties? Neem contact met ons op voor uw zakelijke of particuliere bestellingen.</p>
-            <p>E-mail: contact@kankervis.nl</p>
-        </section>
-    </div>
+    <!-- 3. HOE HET WERKT -->
+    <section class="hoe-werkt-het">
+        <h2>Hoe het werkt</h2>
+        <div class="stappen">
+            <div class="stap">
+                <div class="stap-nummer">1</div>
+                <h3>Offerte & installatie</h3>
+                <p>Wij komen langs, beoordelen je infrastructuur en installeren AITJE Coder op locatie.</p>
+            </div>
+            <div class="stap">
+                <div class="stap-nummer">2</div>
+                <h3>Training & integratie</h3>
+                <p>Onze specialisten trainen het systeem op jouw codebasises en workflows.</p>
+            </div>
+            <div class="stap">
+                <div class="stap-nummer">3</div>
+                <h3>Productie & support</h3>
+                <p>Vanaf dag één profiteer je van AI-ondersteuning met continue Nederlandse support.</p>
+            </div>
+        </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2024 Visserij Kankervis. Alle rechten voorbehouden.</p>
+    <!-- 4. FOOTER -->
+    <footer id="contact">
+        <p>&copy; 2026 AITJE. Alle rechten voorbehouden.</p>
     </footer>
 
 </body>
